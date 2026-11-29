@@ -1,24 +1,24 @@
 {
-  "verified_at": "2026-11-28T11:42:55Z",
-  "seed": 20261128,
+  "verified_at": "2026-11-29T11:54:17Z",
+  "seed": 20261129,
   "offline": false,
-  "events": 18644,
+  "events": 18687,
   "failed": 0,
   "checks": [
     {
       "check": "schema.rows",
       "status": "ok",
-      "detail": "18644 rows, unique canonical event_ids"
+      "detail": "18687 rows, unique canonical event_ids"
     },
     {
       "check": "receipts.index",
       "status": "ok",
-      "detail": "all 18644 rows have an indexed receipt"
+      "detail": "all 18687 rows have an indexed receipt"
     },
     {
       "check": "receipts.hash",
       "status": "ok",
-      "detail": "437 raw file(s) re-hashed; 0 not present locally (size cap or release asset)"
+      "detail": "438 raw file(s) re-hashed; 0 not present locally (size cap or release asset)"
     },
     {
       "check": "receipts.binding",
@@ -28,7 +28,7 @@
     {
       "check": "views.latest",
       "status": "ok",
-      "detail": "24 derived fields match (events_public=18564, frozen_now=12601)"
+      "detail": "24 derived fields match (events_public=18607, frozen_now=12644)"
     },
     {
       "check": "chain.ethereum",
@@ -38,7 +38,7 @@
     {
       "check": "chain.base",
       "status": "ok",
-      "detail": "5 sampled rows re-derived from https://base-rpc.publicnode.com"
+      "detail": "5 sampled rows re-derived from https://mainnet.base.org"
     },
     {
       "check": "chain.tron",
