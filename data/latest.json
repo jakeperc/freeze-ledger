@@ -1,10 +1,10 @@
 {
   "attribution_coverage": {
-    "frozen_addresses": 14062,
+    "frozen_addresses": 14067,
     "high": 731,
     "low": 0,
     "moderate": 61,
-    "unattributed": 13270,
+    "unattributed": 13275,
     "unattributed_share": 0.9437
   },
   "attribution_coverage_by_chain": {
@@ -25,8 +25,8 @@
     },
     "tron": {
       "attributed": 353,
-      "frozen_addresses": 9565,
-      "unattributed": 9212
+      "frozen_addresses": 9570,
+      "unattributed": 9217
     }
   },
   "by_chain_action": {
@@ -45,7 +45,7 @@
     },
     "tron": {
       "destroy": 1283,
-      "freeze": 9604,
+      "freeze": 9609,
       "unfreeze": 1014
     }
   },
@@ -63,12 +63,12 @@
     },
     "tether": {
       "attributed_addresses": 572,
-      "currently_frozen": 11486,
+      "currently_frozen": 11491,
       "destroyed_total": "1465625594.268407",
       "destroys": 2560,
-      "events": 16799,
-      "freezes": 12878,
-      "frozen_addresses": 12829,
+      "events": 16804,
+      "freezes": 12883,
+      "frozen_addresses": 12834,
       "released_addresses": 1360,
       "unfreezes": 1361
     }
@@ -80,7 +80,7 @@
     },
     "USDT": {
       "destroy": 2560,
-      "freeze": 12878,
+      "freeze": 12883,
       "unfreeze": 1361
     }
   },
@@ -90,7 +90,7 @@
         "source": "etherscan_getlogs_pages",
         "through_block": 52355491
       },
-      "last_block": 66837134
+      "last_block": 67295283
     },
     "ethereum": {
       "backfill_cursor": 18900000,
@@ -103,7 +103,7 @@
         "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": 6082465,
         "0xdac17f958d2ee523a2206206994597c13d831ec7": 4634748
       },
-      "last_block": 26570953
+      "last_block": 26578569
     },
     "solana": {
       "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
@@ -139,7 +139,7 @@
     },
     "tron": {
       "last_ts": {
-        "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t:AddedBlackList": 1796476164000,
+        "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t:AddedBlackList": 1796607708000,
         "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t:DestroyedBlackFunds": 1796056659000,
         "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t:RemovedBlackList": 1796476020000
       }
@@ -199,10 +199,10 @@
     "tron:USDT": {
       "chain": "tron",
       "complete": true,
-      "events": 11901,
+      "events": 11906,
       "first": "2020-06-26T15:55:54Z",
       "issuer": "tether",
-      "last": "2026-12-05T13:09:24Z",
+      "last": "2026-12-07T01:41:48Z",
       "note": "",
       "token": "USDT"
     }
@@ -282,9 +282,9 @@
           "last": "2026-11-30T16:37:39Z"
         },
         "USDT:freeze": {
-          "events": 9605,
+          "events": 9610,
           "first": "2020-06-26T15:22:39Z",
-          "last": "2026-12-05T13:09:24Z"
+          "last": "2026-12-07T01:41:48Z"
         },
         "USDT:unfreeze": {
           "events": 1014,
@@ -292,9 +292,9 @@
           "last": "2026-12-05T13:07:00Z"
         }
       },
-      "events": 11937,
+      "events": 11942,
       "first": "2020-06-26T15:22:39Z",
-      "last": "2026-12-05T13:09:24Z"
+      "last": "2026-12-07T01:41:48Z"
     }
   },
   "currently_frozen": {
@@ -309,21 +309,21 @@
       "USDC": 27
     },
     "tron": {
-      "USDT": 8565
+      "USDT": 8570
     }
   },
   "currently_frozen_split": {
     "balance_destroyed": 2483,
-    "balance_held": 10270
+    "balance_held": 10275
   },
-  "currently_frozen_total": 12753,
+  "currently_frozen_total": 12758,
   "destroyed_usdt_by_chain": {
     "ethereum": "839434938.101176",
     "tron": "626190656.167231"
   },
   "events_issuer_internal": 80,
-  "events_public": 18746,
-  "events_total": 18826,
+  "events_public": 18751,
+  "events_total": 18831,
   "files": {
     "attributions.csv": {
       "bytes": 725132,
@@ -331,13 +331,13 @@
       "sha256": "efe96c7100fbc775164b4d434e705052f9eb5b4d34df091f0519c536341dfef4"
     },
     "evidence.csv": {
-      "bytes": 178118,
-      "sha256": "91fe01e9b84210112ed04894d9042473a9e0366c468a04f82ca13cd4e7f9e0d9"
+      "bytes": 178962,
+      "sha256": "f62c874714e51160781f00a48f14bd1254817e35913453518a5980718640dd8a"
     },
     "freeze_events.csv": {
-      "bytes": 5333381,
-      "rows": 18826,
-      "sha256": "3b1e4e3f38c9252a3c1ead87b3400bf1ec1d69a4bafe4d652ede6ded96c7b326"
+      "bytes": 5334746,
+      "rows": 18831,
+      "sha256": "416f67f07485612540de10c8919b7b42ec6be9b9ef3be18e3a3bb73e1f00daea"
     }
   },
   "freeze_to_destroy_days": {
@@ -354,7 +354,7 @@
     "p25": 42.1,
     "p75": 405.9
   },
-  "generated_at": "2026-12-06T11:50:51Z",
+  "generated_at": "2026-12-07T13:18:01Z",
   "last_run": {
     "backfill": {
       "at": "2026-10-15T21:17:49Z",
@@ -374,39 +374,39 @@
       ]
     },
     "run": {
-      "at": "2026-12-06T11:50:29Z",
+      "at": "2026-12-07T13:17:42Z",
       "chains": [
         {
-          "calls": 4,
+          "calls": 3,
           "chain": "ethereum",
-          "cursor_from": "26563723",
-          "cursor_to": "26570953",
-          "events_new": 1,
-          "events_seen": 1,
-          "notes": [],
-          "seconds": 1.0
-        },
-        {
-          "calls": 45,
-          "chain": "base",
-          "cursor_from": "66405981",
-          "cursor_to": "66837134",
+          "cursor_from": "26570890",
+          "cursor_to": "26578569",
           "events_new": 0,
           "events_seen": 0,
           "notes": [],
-          "seconds": 8.1
+          "seconds": 0.8
+        },
+        {
+          "calls": 48,
+          "chain": "base",
+          "cursor_from": "66837071",
+          "cursor_to": "67295283",
+          "events_new": 0,
+          "events_seen": 0,
+          "notes": [],
+          "seconds": 12.0
         },
         {
           "calls": 3,
           "chain": "tron",
-          "cursor_from": "1796434341000",
-          "cursor_to": "1796557812900",
-          "events_new": 3,
-          "events_seen": 20,
+          "cursor_from": "1796475864000",
+          "cursor_to": "1796649446410",
+          "events_new": 5,
+          "events_seen": 17,
           "notes": [
             "no TronGrid API key (FL_TRON_API_KEY); using the keyless rate limit"
           ],
-          "seconds": 16.2
+          "seconds": 15.5
         },
         {
           "calls": 3,
@@ -416,7 +416,7 @@
           "events_new": 0,
           "events_seen": 0,
           "notes": [],
-          "seconds": 0.4
+          "seconds": 0.6
         }
       ]
     }
@@ -1050,7 +1050,7 @@
       "ethereum": 17,
       "month": "2026-12",
       "solana": 0,
-      "tron": 93
+      "tron": 98
     }
   ],
   "multi_chain_addresses": 596,
