@@ -17,39 +17,39 @@
     ]
   },
   "run": {
-    "at": "2026-12-08T14:21:48Z",
+    "at": "2026-12-10T18:05:12Z",
     "chains": [
       {
         "chain": "ethereum",
-        "events_seen": 3,
-        "events_new": 3,
-        "calls": 5,
-        "cursor_from": "26578506",
-        "cursor_to": "26586028",
+        "events_seen": 19,
+        "events_new": 19,
+        "calls": 7,
+        "cursor_from": "26585965",
+        "cursor_to": "26601462",
         "notes": [],
-        "seconds": 1.5
+        "seconds": 3.0
       },
       {
         "chain": "base",
         "events_seen": 0,
         "events_new": 0,
-        "calls": 47,
-        "cursor_from": "67295220",
-        "cursor_to": "67746435",
+        "calls": 95,
+        "cursor_from": "67746372",
+        "cursor_to": "68677405",
         "notes": [],
-        "seconds": 23.7
+        "seconds": 21.2
       },
       {
         "chain": "tron",
-        "events_seen": 17,
-        "events_new": 5,
+        "events_seen": 78,
+        "events_new": 70,
         "calls": 3,
         "cursor_from": "1796607408000",
-        "cursor_to": "1796739688643",
+        "cursor_to": "1796925880075",
         "notes": [
           "no TronGrid API key (FL_TRON_API_KEY); using the keyless rate limit"
         ],
-        "seconds": 18.6
+        "seconds": 18.1
       },
       {
         "chain": "solana",
@@ -59,7 +59,7 @@
         "cursor_from": "41322376",
         "cursor_to": "466330911",
         "notes": [],
-        "seconds": 1.4
+        "seconds": 14.2
       }
     ]
   }
