@@ -151,9 +151,11 @@ export function Hero({ latest, site }: { latest: Latest; site: SiteJson | null }
           lift the first chapter into the masthead */}
       <div className="relative z-10 wide:pointer-events-none wide:-mt-[var(--scene-h)]">
         {/* wide, the first chapter starts below the floating masthead: centred in a
-            short landscape window (a tablet) it would otherwise rise into it */}
+            short landscape window (a tablet) it would otherwise rise into it. Later
+            chapters get a 42rem floor, which keeps each one off the screen, below the
+            controls, until its turn */}
         {chapters.map((c, i) => (
-          <div key={c.id} data-chapter={c.id} className={`flex min-h-[calc(100svh-var(--scene-h))] items-start px-5 pt-1 pb-10 md:px-8 md:pt-5 wide:min-h-[80vh] wide:items-center wide:py-0 ${i === 0 ? "wide:pt-24" : ""}`}>
+          <div key={c.id} data-chapter={c.id} className={`flex min-h-[calc(100svh-var(--scene-h))] items-start px-5 pt-1 pb-10 md:px-8 md:pt-5 wide:items-center wide:py-0 ${i === 0 ? "wide:min-h-[80vh] wide:pt-24" : "wide:min-h-[max(80vh,42rem)]"}`}>
             <div className={`max-w-[34rem] transition-opacity duration-500 ${chapter === i ? "opacity-100" : "opacity-35"}`}>
               {/* stacked, the figure holds just under the band while its chapter's lines scroll beneath it */}
               <div className="sticky top-[var(--scene-h)] z-[1] -mx-5 bg-ink px-5 pt-3 pb-3 md:-mx-8 md:px-8 wide:static wide:mx-0 wide:bg-transparent wide:p-0">
