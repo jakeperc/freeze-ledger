@@ -146,10 +146,14 @@ export function Hero({ latest, site }: { latest: Latest; site: SiteJson | null }
 
       {/* chapters scroll over the pinned scene on wide landscape screens, under it
           everywhere else; over the scene they must not take the pointer from the
-          menu, the controls or the points */}
-      <div className="relative z-10 wide:pointer-events-none wide:-mt-[100vh]">
+          menu, the controls or the points. They are pulled up by the scene's own
+          height (100dvh): on tablets 100vh is taller, by the browser bars, and would
+          lift the first chapter into the masthead */}
+      <div className="relative z-10 wide:pointer-events-none wide:-mt-[var(--scene-h)]">
+        {/* wide, the first chapter starts below the floating masthead: centred in a
+            short landscape window (a tablet) it would otherwise rise into it */}
         {chapters.map((c, i) => (
-          <div key={c.id} data-chapter={c.id} className="flex min-h-[calc(100svh-var(--scene-h))] items-start px-5 pt-1 pb-10 md:px-8 md:pt-5 wide:min-h-[80vh] wide:items-center wide:py-0">
+          <div key={c.id} data-chapter={c.id} className={`flex min-h-[calc(100svh-var(--scene-h))] items-start px-5 pt-1 pb-10 md:px-8 md:pt-5 wide:min-h-[80vh] wide:items-center wide:py-0 ${i === 0 ? "wide:pt-24" : ""}`}>
             <div className={`max-w-[34rem] transition-opacity duration-500 ${chapter === i ? "opacity-100" : "opacity-35"}`}>
               {/* stacked, the figure holds just under the band while its chapter's lines scroll beneath it */}
               <div className="sticky top-[var(--scene-h)] z-[1] -mx-5 bg-ink px-5 pt-3 pb-3 md:-mx-8 md:px-8 wide:static wide:mx-0 wide:bg-transparent wide:p-0">
