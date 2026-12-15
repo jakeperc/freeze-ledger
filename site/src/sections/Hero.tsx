@@ -151,9 +151,10 @@ export function Hero({ latest, site }: { latest: Latest; site: SiteJson | null }
         {chapters.map((c, i) => (
           <div key={c.id} data-chapter={c.id} className="flex min-h-[calc(100svh-var(--scene-h))] items-start px-5 pt-1 pb-10 md:px-8 md:pt-5 wide:min-h-[80vh] wide:items-center wide:py-0">
             <div className={`max-w-[34rem] transition-opacity duration-500 ${chapter === i ? "opacity-100" : "opacity-35"}`}>
-              {/* stacked, the figure holds just under the band while its chapter's lines scroll beneath it */}
-              <div className="sticky top-[var(--scene-h)] z-[1] -mx-5 bg-ink px-5 pt-3 pb-3 md:-mx-8 md:px-8 wide:static wide:mx-0 wide:bg-transparent wide:p-0">
-                <div className="display text-[clamp(38px,10vw,124px)] text-paper tnum">
+              {/* stacked, the figure holds just under the band while its chapter's lines scroll beneath it;
+                  on a short screen (a phone in landscape) there is no room to hold it, so it scrolls with them */}
+              <div className="sticky top-[var(--scene-h)] z-[1] -mx-5 bg-ink px-5 pt-3 pb-3 md:-mx-8 md:px-8 wide:static wide:mx-0 wide:bg-transparent wide:p-0 short:static">
+                <div className="display text-[clamp(38px,10vw,124px)] text-paper tnum short:text-[clamp(32px,12svh,64px)]">
                   <Figure text={c.figure} active={chapter === i} />
                 </div>
                 <div className="mt-2 text-[16px] leading-snug text-paper md:text-[21px]">{c.figureLabel}</div>
@@ -218,7 +219,8 @@ function Segmented<T extends string>({ label, items, value, onChange }: { label:
   );
 }
 
-/** Drag through time: events after the cut disappear, the count follows. */
+/** Drag through time: events after the cut disappear, the count follows.
+ *  Hidden on phones, either way up: the band would leave no room to read. */
 function Scrubber({ site: s }: { site: SiteJson }) {
   const cut = useStore((s) => s.timeCut);
   const setCut = useStore((s) => s.setTimeCut);
@@ -229,7 +231,7 @@ function Scrubber({ site: s }: { site: SiteJson }) {
   while (lo < hi) { const mid = (lo + hi) >> 1; if (s.t[mid] <= at) lo = mid + 1; else hi = mid; }
   const shown = lo;
   return (
-    <div className="hidden min-w-[14rem] md:block md:flex-1 wide:ml-auto wide:mr-8 wide:flex-none">
+    <div className="hidden min-w-[14rem] md:block md:flex-1 wide:ml-auto wide:mr-8 wide:flex-none short:hidden">
       <div className="mb-1.5 flex items-baseline justify-between text-[11px] text-paper-3">
         <span>Through</span>
         <span className="mono text-paper-2">{new Date(at * 1000).toISOString().slice(0, 10)} · {shown.toLocaleString()} events</span>

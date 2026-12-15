@@ -6,9 +6,12 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 
 /* The chapters float over the field only on wide landscape screens; tall
-   windows (phones, portrait tablets, narrow desktop windows) stack the field
-   above the text instead. Keep in sync with WIDE_QUERY in lib/store.ts. */
-@custom-variant wide (@media (min-width: 768px) and (orientation: landscape));
+   windows (phones, portrait tablets, narrow desktop windows) and short ones
+   (phones in landscape, under 560px: the masthead, the chapter text and the
+   controls need about 600px between them) stack the field above the text instead. Keep in sync with WIDE_QUERY in lib/store.ts. */
+@custom-variant wide (@media (min-width: 768px) and (min-height: 560px) and (orientation: landscape));
+/* short windows (phones in landscape) stack too, with less room for the field */
+@custom-variant short (@media (max-height: 559px));
 
 /* ------------------------------------------------------------------ tokens
    A registry, not a dashboard. Dark like the rest of jakepercy.com, but the
@@ -110,7 +113,13 @@ a:hover {
   --field-h: min(50svh, 58vw);
   --scene-h: calc(var(--field-h) + 88px);
 }
-@media (min-width: 768px) and (orientation: landscape) {
+@media (max-height: 559px) {
+  :root {
+    --field-h: min(40vh, 58vw);
+    --field-h: min(40svh, 58vw);
+  }
+}
+@media (min-width: 768px) and (min-height: 560px) and (orientation: landscape) {
   :root {
     --scene-h: 100vh;
     --scene-h: 100dvh;
@@ -120,7 +129,7 @@ a:hover {
   position: sticky;
   top: 0;
 }
-@media (min-width: 768px) and (orientation: landscape) {
+@media (min-width: 768px) and (min-height: 560px) and (orientation: landscape) {
   .scene-pin {
     height: var(--scene-h);
   }
@@ -213,8 +222,9 @@ tr.rowlink:active td {
   background: rgba(169, 214, 255, 0.09);
 }
 
-/* touch: a fingertip-sized target; `min-h-0` opts inline text buttons out */
-@media (max-width: 767px) and (pointer: coarse) {
+/* touch: a fingertip-sized target on phones, either way up; `min-h-0` opts
+   inline text buttons out */
+@media (max-width: 767px) and (pointer: coarse), (max-height: 559px) and (pointer: coarse) {
   button {
     min-height: 40px;
   }
@@ -234,7 +244,7 @@ tr.rowlink:active td {
 
 /* iOS zooms the page into any field under 16px. Unlayered on purpose, so it
    wins over the size utilities on each input. */
-@media (max-width: 767px) and (pointer: coarse) {
+@media (max-width: 767px) and (pointer: coarse), (max-height: 559px) and (pointer: coarse) {
   input,
   select,
   textarea {
