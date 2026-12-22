@@ -1,24 +1,24 @@
 {
-  "verified_at": "2026-12-21T10:30:46Z",
-  "seed": 20261221,
+  "verified_at": "2026-12-22T10:09:00Z",
+  "seed": 20261222,
   "offline": false,
-  "events": 19067,
+  "events": 19094,
   "failed": 0,
   "checks": [
     {
       "check": "schema.rows",
       "status": "ok",
-      "detail": "19067 rows, unique canonical event_ids"
+      "detail": "19094 rows, unique canonical event_ids"
     },
     {
       "check": "receipts.index",
       "status": "ok",
-      "detail": "all 19067 rows have an indexed receipt"
+      "detail": "all 19094 rows have an indexed receipt"
     },
     {
       "check": "receipts.hash",
       "status": "ok",
-      "detail": "490 raw file(s) re-hashed; 0 not present locally (size cap or release asset)"
+      "detail": "494 raw file(s) re-hashed; 0 not present locally (size cap or release asset)"
     },
     {
       "check": "receipts.binding",
@@ -28,7 +28,7 @@
     {
       "check": "views.latest",
       "status": "ok",
-      "detail": "24 derived fields match (events_public=18987, frozen_now=12942)"
+      "detail": "24 derived fields match (events_public=19014, frozen_now=12959)"
     },
     {
       "check": "chain.ethereum",
