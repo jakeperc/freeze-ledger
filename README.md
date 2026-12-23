@@ -124,14 +124,14 @@ address,chain,source_class,entity,program,record_date,evidence_url,match_basis,a
 ## Status
 
 <!-- status:start -->
-As of the export of 2026-12-22 (`data/latest.json`; regenerate with `python scripts/readme_status.py`):
+As of the export of 2026-12-23 (`data/latest.json`; regenerate with `python scripts/readme_status.py`):
 
-- Events indexed: **19,014** public (80 issuer-internal rows kept and flagged)
-- Addresses frozen now: **12,959** (Tron USDT 8,711, Ethereum USDT 2,964, Ethereum USDC 729, Base USDC 528, Solana USDC 27)
+- Events indexed: **19,037** public (82 issuer-internal rows kept and flagged)
+- Addresses frozen now: **12,982** (Tron USDT 8,731, Ethereum USDT 2,967, Ethereum USDC 729, Base USDC 528, Solana USDC 27)
 - USDT destroyed after a freeze (all-time): **$1,980,516,818** (Tron $1,140,496,701, Ethereum $840,020,117)
-- Coverage, complete from each lane's first event: Base USDC 2023-08-18 → 2026-12-18; Ethereum USDC 2020-06-16 → 2026-12-14; Ethereum USDT 2017-11-28 → 2026-12-21; Solana USDC 2022-11-11 → 2026-11-07; Tron USDT 2020-06-26 → 2026-12-21
+- Coverage, complete from each lane's first event: Base USDC 2023-08-18 → 2026-12-18; Ethereum USDC 2020-06-16 → 2026-12-14; Ethereum USDT 2017-11-28 → 2026-12-22; Solana USDC 2022-11-11 → 2026-11-07; Tron USDT 2020-06-26 → 2026-12-22
 - Not yet covered: Solana USDT (not indexed yet)
-- Attribution: **731** frozen addresses with a High attribution, **61** Moderate; **13,488** (94.5%) with no public record found yet
+- Attribution: **731** frozen addresses with a High attribution, **61** Moderate; **13,511** (94.5%) with no public record found yet
 - OFAC listing to freeze, addresses listed to the day (median; the nightly SDN extract records a listing up to a day late, so "1 day before listing" is effectively the listing day): Circle on Base 1 day before listing (n=81); Circle on Ethereum the same day (n=149); Tether on Ethereum 107 days (n=149, 4 frozen more than a week before listing); Tether on Tron 1 day before listing (n=349, 46 frozen more than a week before listing)
 - Addresses OFAC has removed: 92; Circle on Base released 91 of 91 (median the same day as the removal); Circle on Ethereum released 92 of 92 (median the same day as the removal); Tether on Ethereum released 91 of 91 (median 2 days after removal)
 <!-- status:end -->
