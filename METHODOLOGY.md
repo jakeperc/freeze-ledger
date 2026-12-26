@@ -84,6 +84,7 @@ The suite was made to fail on purpose during development by editing a stored add
 - The SDN parser was validated against a fixture in the advanced-XML shape; its first real run should be spot-checked (ten rows) against https://sanctionssearch.ofac.treas.gov/ and any discrepancy filed as an issue.
 - Address listing dates before 2022-09-03 are bounded, not known (see §5). Entity and program for removed listings are not in the extract history; the Treasury action that removed them is the place to read them.
 - The listing-to-freeze views in `latest.json` (`sdn_listing_lag_days`) count only addresses whose listing date is known to the day, on lanes already live when they were listed. The extract commits when its nightly run sees a change, which can trail OFAC by a day or two, so "within 2 days" counts lags from -2 to 2 and "before listing" needs the freeze a week or more before the first sighting.
+- The all-time Tether median on Ethereum mostly measures one event. Tether adopted a voluntary policy of freezing listed addresses on 2023-12-01 and froze a backlog on 2023-12-09. `sdn_listing_lag_days_since_policy` repeats the view for addresses listed on or after that date; use it to describe how either issuer handles a new listing.
 
 ## Schema
 

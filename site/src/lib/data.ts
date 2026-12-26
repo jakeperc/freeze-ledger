@@ -60,6 +60,8 @@ export interface Latest {
   freeze_to_release_days: Quantiles | null;
   sdn_screening: Record<string, number>;
   sdn_listing_lag_days: Record<string, Quantiles & { within_2_days: number; within_7_days: number; before_listing: number; not_frozen: number }>;
+  /** The same view for addresses listed since Tether adopted its SDN policy. */
+  sdn_listing_lag_days_since_policy?: { since: string; lanes: Record<string, Quantiles & { within_2_days: number; within_7_days: number; before_listing: number; not_frozen: number }> };
   sdn_delisted: {
     removed_addresses: number;
     removed_on: Record<string, number>;

@@ -27,6 +27,7 @@ LATEST = {
         "tether:tron": {"n": 12, "median": -1, "before_listing": 3},
         "circle:solana": {"n": 1, "median": 0, "before_listing": 0},
     },
+    "sdn_listing_lag_days_since_policy": {"since": "2023-12-01", "lanes": {"tether:tron": {"n": 11, "within_2_days": 9}}},
     "sdn_delisted": {"removed_addresses": 4, "lanes": {"circle:base": {"frozen_when_removed": 4, "released_after_removal": 4, "median_days_after_removal": 0}}},
 }
 
@@ -41,6 +42,7 @@ def test_every_figure_comes_from_the_export():
     assert "Solana USDT (not indexed yet)" in out
     assert "**21** (70.0%)" in out
     assert "Tether on Tron 1 day before listing (n=12, 3 frozen more than a week before listing)" in out
+    assert "listed since 2023-12-01" in out and "Tether on Tron 9 of 11" in out
     assert "Circle on Base released 4 of 4 (median the same day as the removal)" in out
 
 

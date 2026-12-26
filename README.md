@@ -133,6 +133,7 @@ As of the export of 2026-12-26 (`data/latest.json`; regenerate with `python scri
 - Not yet covered: Solana USDT (not indexed yet)
 - Attribution: **731** frozen addresses with a High attribution, **61** Moderate; **13,525** (94.5%) with no public record found yet
 - OFAC listing to freeze, addresses listed to the day (median; the nightly SDN extract records a listing up to a day late, so "1 day before listing" is effectively the listing day): Circle on Base 1 day before listing (n=81); Circle on Ethereum the same day (n=149); Tether on Ethereum 107 days (n=149, 4 frozen more than a week before listing); Tether on Tron 1 day before listing (n=349, 46 frozen more than a week before listing)
+- The same for addresses listed since 2023-12-01, when Tether adopted its policy of freezing listed addresses (earlier listings mostly measure that change), frozen within two days: Circle on Base 68 of 68; Circle on Ethereum 66 of 68; Tether on Ethereum 65 of 68; Tether on Tron 300 of 346
 - Addresses OFAC has removed: 92; Circle on Base released 91 of 91 (median the same day as the removal); Circle on Ethereum released 92 of 92 (median the same day as the removal); Tether on Ethereum released 91 of 91 (median 2 days after removal)
 <!-- status:end -->
 

@@ -76,7 +76,9 @@ ORDER BY addresses DESC`,
   },
   {
     label: "Days from OFAC listing to first freeze",
-    sql: `-- the rules of latest.json's sdn_listing_lag_days: a lane is one issuer on one chain;
+    sql: `-- all listings together: Tether's Ethereum median mostly reflects its December 2023 policy change;
+-- add AND h.first_seen >= DATE '2023-12-01' to see listings since then
+-- the rules of latest.json's sdn_listing_lag_days: a lane is one issuer on one chain;
 -- only listings known to the day (not_before is set only for those) and made after the
 -- lane's first event, so a chain that launched later does not read as a slow issuer;
 -- a freeze or a destroy counts. Negative values are freezes made before OFAC named the
