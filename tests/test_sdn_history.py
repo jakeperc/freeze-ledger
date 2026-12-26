@@ -158,3 +158,19 @@ def test_returning_to_an_earlier_judgment_keeps_a_live_row(stores):
     live = [r for r in attr.rows() if not r["superseded_by"]]
     assert len(live) == 1 and live[0]["record_date"] == "2022-09-03"
     assert len({r["attribution_id"] for r in attr.rows()}) == len(attr.rows())
+
+
+def test_listings_before_the_policy_date_stay_out_of_the_second_view():
+    from freeze_ledger.export import sdn_listing_views
+
+    def freeze(address, day):
+        return {"issuer": "tether", "chain": "ethereum", "action": "freeze", "address": address, "block_time": f"{day}T12:00:00Z"}
+
+    def listed(day):
+        return {"not_before": day, "first_seen": day}
+
+    events = [freeze("0xstart", "2020-01-01"), freeze("0xold", "2023-12-09"), freeze("0xnew", "2024-05-02")]
+    history = {("evm", "0xold"): listed("2022-11-08"), ("evm", "0xnew"): listed("2024-05-01")}
+    every, since, _ = sdn_listing_views(events, history)
+    assert every["tether:ethereum"]["n"] == 2 and every["tether:ethereum"]["max"] == 396
+    assert since["tether:ethereum"]["n"] == 1 and since["tether:ethereum"]["max"] == 1

@@ -290,6 +290,8 @@ export function Patterns({ ledger }: { ledger: Ledger }) {
   const l = ledger.latest;
   const t = l.by_issuer.tether, c = l.by_issuer.circle;
   const lag = l.sdn_listing_lag_days ?? {};
+  const recent = l.sdn_listing_lag_days_since_policy;
+  const newT = recent?.lanes["tether:ethereum"], newC = recent?.lanes["circle:ethereum"];
   const del = l.sdn_delisted?.lanes ?? {};
   const delist = mainDelisting(l);
   type LagRow = (typeof lag)[string];
@@ -304,10 +306,16 @@ export function Patterns({ ledger }: { ledger: Ledger }) {
     ["Released", fmtInt(t?.released_addresses), fmtInt(c?.released_addresses)],
     ["Balances destroyed", fmtInt(t?.destroys), "cannot"],
     ["Destroyed, total", t ? fmtCompactUsd(t.destroyed_total) : "—", "—"],
-    ["OFAC listing to freeze on Ethereum, median days", fmtInt(lag["tether:ethereum"]?.median), fmtInt(Math.max(0, lag["circle:ethereum"]?.median ?? 0))],
+    ["OFAC listing to freeze on Ethereum, median days, all listings", fmtInt(lag["tether:ethereum"]?.median), fmtInt(Math.max(0, lag["circle:ethereum"]?.median ?? 0))],
     ["Frozen within two days of the listing, all chains", of(sum("tether", (v) => v.within_2_days), sum("tether", (v) => v.n)), of(sum("circle", (v) => v.within_2_days), sum("circle", (v) => v.n))],
     ["Frozen a week or more before OFAC listed them", fmtInt(sum("tether", (v) => v.before_listing)), fmtInt(sum("circle", (v) => v.before_listing))],
   ];
+  if (recent && newT && newC)
+    rows.splice(6, 0, [
+      `Frozen within two days on Ethereum, listed since ${recent.since.slice(0, 7)}`,
+      of(newT.within_2_days, newT.n),
+      of(newC.within_2_days, newC.n),
+    ]);
   if (delist)
     rows.push([
       `Released after OFAC delisted them (${delist.date.slice(0, 7)})`,
@@ -334,7 +342,7 @@ export function Patterns({ ledger }: { ledger: Ledger }) {
           <div className="rule min-w-0 pt-5">
             <div className="text-[15px]">Two issuers</div>
             <p className="mt-1 text-[12.5px] text-paper-3">
-              Both freeze the addresses OFAC lists. They differ in how fast, and Tether can also zero a frozen balance, which Circle's contract cannot.
+              Both freeze the addresses OFAC lists. Tether adopted that as a policy in December 2023, so older listings show a long wait. Tether can also zero a frozen balance, which Circle's contract cannot.
             </p>
             <div className="overflow-x-auto">
               <table className="mt-4 text-[13px]">

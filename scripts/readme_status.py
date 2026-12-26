@@ -120,6 +120,14 @@ def render(latest: dict) -> str:
             )
         )
 
+    since = latest.get("sdn_listing_lag_days_since_policy") or {}
+    recent = [(k, v) for k, v in sorted((since.get("lanes") or {}).items()) if v.get("n", 0) >= 10]
+    if recent:
+        lines.append(
+            f"- The same for addresses listed since {since['since']}, when Tether adopted its policy of freezing listed addresses (earlier listings mostly measure that change), frozen within two days: "
+            + "; ".join(f"{_issuer_lane(k)} {_int(v['within_2_days'])} of {_int(v['n'])}" for k, v in recent)
+        )
+
     dl = (latest.get("sdn_delisted") or {}).get("lanes") or {}
     if dl:
         lines.append(

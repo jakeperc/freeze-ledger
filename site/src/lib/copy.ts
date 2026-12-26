@@ -17,6 +17,7 @@ export interface Chapter {
   caveat?: string; // what the number does not cover
 }
 
+const of = (v: { within_2_days: number; n: number }) => `${fmtInt(v.within_2_days)} of ${fmtInt(v.n)}`;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const listWords = (xs: string[]) =>
   xs.length <= 1 ? xs.join("") : xs.length === 2 ? `${xs[0]} and ${xs[1]}` : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
@@ -48,7 +49,10 @@ export function buildChapters(l: Latest): Chapter[] {
   const destroyed = Object.values(l.destroyed_usdt_by_chain).reduce((a, b) => a + parseFloat(b), 0);
   const split = l.currently_frozen_split;
   const lag = l.sdn_listing_lag_days ?? {};
-  const cEth = lag["circle:ethereum"], tEth = lag["tether:ethereum"], tTron = lag["tether:tron"];
+  const cEth = lag["circle:ethereum"], tEth = lag["tether:ethereum"];
+  // Listings before Tether's December 2023 policy measure the policy change, not its speed.
+  const recent = l.sdn_listing_lag_days_since_policy;
+  const cNew = recent?.lanes["circle:ethereum"], tNew = recent?.lanes["tether:ethereum"], tTron = recent?.lanes["tether:tron"];
   const delist = mainDelisting(l);
   const delistLanes = Object.values(l.sdn_delisted?.lanes ?? {});
   const releasedAll = delistLanes.length > 0 && delistLanes.every((d) => d.released_after_removal === d.frozen_when_removed);
@@ -101,12 +105,17 @@ export function buildChapters(l: Latest): Chapter[] {
       id: "listing-to-freeze",
       layout: "timeline",
       colorMode: "record",
-      figure: cEth?.median !== undefined && tEth?.median !== undefined ? `${fmtInt(Math.max(0, cEth.median))} vs ${fmtInt(tEth.median)}` : fmtInt(cov.high),
-      figureLabel: "days from an OFAC listing to the freeze on Ethereum, Circle vs Tether (median)",
+      figure: cNew && tNew ? (cNew.n === tNew.n ? `${fmtInt(cNew.within_2_days)} and ${fmtInt(tNew.within_2_days)} of ${fmtInt(tNew.n)}` : `${of(cNew)} and ${of(tNew)}`) : fmtInt(cov.high),
+      figureLabel: recent
+        ? `Ethereum addresses frozen within two days of an OFAC listing by Circle and Tether, for listings since ${monthYear(recent.since)}`
+        : "frozen addresses matched to a public record that names them",
       lines: [
-        cEth ? `Circle froze ${fmtInt(cEth.within_2_days)} of ${fmtInt(cEth.n)} newly listed Ethereum addresses within two days of the listing.` : "",
+        tNew && tNew.before_listing > 0 ? `Tether had frozen another ${fmtInt(tNew.before_listing)} more than a week before OFAC listed them.` : "",
+        recent && cEth?.median !== undefined && tEth?.median !== undefined
+          ? `Tether adopted a voluntary policy of freezing listed addresses in ${monthYear(recent.since)} and froze a backlog that month. Counting earlier listings too, the median wait is ${fmtInt(tEth.median)} days for Tether and ${fmtInt(Math.max(0, cEth.median))} for Circle, which mostly measures that policy change.`
+          : "",
         tTron
-          ? `Tether is slower on Ethereum but not on Tron, where most of its freezes happen. There it froze ${fmtInt(tTron.within_2_days)} of ${fmtInt(tTron.n)} listed addresses within two days, and ${fmtInt(tTron.before_listing)} a week or more before OFAC listed them.`
+          ? `On Tron, where most of its freezes happen, Tether froze ${of(tTron)} within two days and ${fmtInt(tTron.before_listing)} more than a week before OFAC listed them.`
           : "",
         delist && releasedAll
           ? `When OFAC took ${fmtInt(delist.count)} addresses off the list in ${monthYear(delist.date)}, both issuers released every one they had frozen, within ${fmtInt(slowest)} day${slowest === 1 ? "" : "s"}.`

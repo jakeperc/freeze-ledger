@@ -354,7 +354,7 @@
     "p25": 42.1,
     "p75": 399.2
   },
-  "generated_at": "2026-12-26T09:54:08Z",
+  "generated_at": "2026-12-26T19:57:46Z",
   "last_run": {
     "backfill": {
       "at": "2026-10-15T21:17:49Z",
@@ -1239,6 +1239,66 @@
       "within_2_days": 300,
       "within_7_days": 300
     }
+  },
+  "sdn_listing_lag_days_since_policy": {
+    "lanes": {
+      "circle:base": {
+        "before_listing": 0,
+        "max": 0,
+        "median": -1,
+        "n": 68,
+        "not_frozen": 0,
+        "p25": -1,
+        "p75": -1,
+        "within_2_days": 68,
+        "within_7_days": 68
+      },
+      "circle:ethereum": {
+        "before_listing": 0,
+        "max": 15,
+        "median": -1,
+        "n": 68,
+        "not_frozen": 0,
+        "p25": -1,
+        "p75": -1,
+        "within_2_days": 66,
+        "within_7_days": 66
+      },
+      "circle:solana": {
+        "before_listing": 0,
+        "max": -1,
+        "median": -1,
+        "n": 1,
+        "not_frozen": 2,
+        "p25": -1,
+        "p75": -1,
+        "within_2_days": 1,
+        "within_7_days": 1
+      },
+      "tether:ethereum": {
+        "before_listing": 3,
+        "max": 0,
+        "median": -1,
+        "n": 68,
+        "not_frozen": 0,
+        "p25": -1,
+        "p75": -1,
+        "within_2_days": 65,
+        "within_7_days": 65
+      },
+      "tether:tron": {
+        "before_listing": 46,
+        "max": 0,
+        "median": -1,
+        "n": 346,
+        "not_frozen": 0,
+        "p25": -2,
+        "p75": -1,
+        "within_2_days": 300,
+        "within_7_days": 300
+      }
+    },
+    "since": "2023-12-01"
   },
   "sdn_screening": {
     "circle:base": 218,

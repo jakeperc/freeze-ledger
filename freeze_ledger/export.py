@@ -102,7 +102,13 @@ def lane_coverage(public: list[dict], checkpoints: dict) -> dict:
     return out
 
 
-def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict]:
+# Tether adopted a voluntary policy of freezing OFAC-listed addresses on
+# 2023-12-01 and froze a backlog on 2023-12-09. Listings before that date
+# measure the policy change, not how fast it freezes a new listing.
+TETHER_SDN_POLICY = date(2023, 12, 1)
+
+
+def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict, dict]:
     """How fast each issuer froze an address after OFAC listed it, and what it
     did when OFAC removed one.
 
@@ -113,7 +119,8 @@ def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict]:
     freeze on that lane. The extract commits when its nightly run sees the
     change, which can trail OFAC by a day or two, so "within 2 days" counts
     -2..2 and "before listing" needs the freeze a week or more early: an
-    issuer acting on something other than the list."""
+    issuer acting on something other than the list. The second view repeats the
+    first for addresses listed since TETHER_SDN_POLICY."""
     first_freeze: dict[tuple, date] = {}
     lane_start: dict[tuple, date] = {}
     for e in sorted(public, key=lambda e: e["block_time"]):
@@ -124,7 +131,9 @@ def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict]:
             if e.get("owner_address"):  # Solana: OFAC lists the wallet, the ledger the token account
                 first_freeze.setdefault((lane, e["owner_address"]), _day(e["block_time"]))
     lag: dict[str, dict] = {}
-    for issuer_chain in sorted(lane_start):
+    lag_since: dict[str, dict] = {}
+    views = [(lag, None), (lag_since, TETHER_SDN_POLICY)]
+    for issuer_chain, (view, since) in ((ic, v) for ic in sorted(lane_start) for v in views):
         issuer, chain = issuer_chain
         fam = FAMILY[chain]
         days, not_frozen = [], 0
@@ -132,7 +141,7 @@ def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict]:
             if h != fam or not row.get("not_before"):
                 continue
             listed = date.fromisoformat(row["first_seen"])
-            if listed <= lane_start[issuer_chain]:
+            if listed <= lane_start[issuer_chain] or (since and listed < since):
                 continue
             ff = first_freeze.get((issuer_chain, addr))
             if ff is None:
@@ -142,7 +151,7 @@ def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict]:
         if not days and not not_frozen:
             continue
         q = _quantiles(days) or {"n": 0}
-        lag[f"{issuer}:{chain}"] = {
+        view[f"{issuer}:{chain}"] = {
             **q,
             "within_2_days": sum(1 for d in days if -2 <= d <= 2),
             "within_7_days": sum(1 for d in days if -2 <= d <= 7),
@@ -180,7 +189,7 @@ def sdn_listing_views(public: list[dict], history: dict) -> tuple[dict, dict]:
         "removed_on": dict(sorted(removal_dates.items())),
         "lanes": dict(sorted(lanes.items())),
     }
-    return lag, delisted
+    return lag, lag_since, delisted
 
 
 def compute_views(events: list[dict], attributions: list[dict], checkpoints: dict | None = None,
@@ -311,7 +320,7 @@ def compute_views(events: list[dict], attributions: list[dict], checkpoints: dic
     for cs in multi.values():
         pair_counts["+".join(cs)] += 1
 
-    sdn_lag, sdn_delisted = sdn_listing_views(public, history)
+    sdn_lag, sdn_lag_since, sdn_delisted = sdn_listing_views(public, history)
 
     # --- lags ------------------------------------------------------------------------
     def _days(a: str, b: str) -> float:
@@ -348,6 +357,7 @@ def compute_views(events: list[dict], attributions: list[dict], checkpoints: dic
         "freeze_to_release_days": _quantiles(release_lags),
         "sdn_screening": sdn_screening,
         "sdn_listing_lag_days": sdn_lag,
+        "sdn_listing_lag_days_since_policy": {"since": TETHER_SDN_POLICY.isoformat(), "lanes": sdn_lag_since},
         "sdn_delisted": sdn_delisted,
         "currently_frozen_split": frozen_now_split,
         "coverage": lane_coverage(public, cps_for_coverage),
