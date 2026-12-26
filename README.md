@@ -124,7 +124,7 @@ address,chain,source_class,entity,program,record_date,evidence_url,match_basis,a
 ## Status
 
 <!-- status:start -->
-As of the export of 2026-12-25 (`data/latest.json`; regenerate with `python scripts/readme_status.py`):
+As of the export of 2026-12-26 (`data/latest.json`; regenerate with `python scripts/readme_status.py`):
 
 - Events indexed: **19,057** public (82 issuer-internal rows kept and flagged)
 - Addresses frozen now: **12,996** (Tron USDT 8,742, Ethereum USDT 2,969, Ethereum USDC 729, Base USDC 529, Solana USDC 27)
