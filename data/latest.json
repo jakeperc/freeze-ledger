@@ -90,7 +90,7 @@
         "source": "etherscan_getlogs_pages",
         "through_block": 52355491
       },
-      "last_block": 75880064
+      "last_block": 76333179
     },
     "ethereum": {
       "backfill_cursor": 18900000,
@@ -103,7 +103,7 @@
         "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": 6082465,
         "0xdac17f958d2ee523a2206206994597c13d831ec7": 4634748
       },
-      "last_block": 26720980
+      "last_block": 26728483
     },
     "solana": {
       "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
@@ -331,8 +331,8 @@
       "sha256": "efe96c7100fbc775164b4d434e705052f9eb5b4d34df091f0519c536341dfef4"
     },
     "evidence.csv": {
-      "bytes": 202358,
-      "sha256": "994b6ee245b0d894fb1e67cc87962aebd4dbf86dd939199fa82f6f4899d5d154"
+      "bytes": 203201,
+      "sha256": "733556b960a40cd5c2f22446d27fc1105695bfc6c9d17547ae29d1b918f8ac94"
     },
     "freeze_events.csv": {
       "bytes": 5421146,
@@ -354,7 +354,7 @@
     "p25": 42.1,
     "p75": 399.2
   },
-  "generated_at": "2026-12-27T10:13:59Z",
+  "generated_at": "2026-12-28T11:24:16Z",
   "last_run": {
     "backfill": {
       "at": "2026-10-15T21:17:49Z",
@@ -374,39 +374,39 @@
       ]
     },
     "run": {
-      "at": "2026-12-27T10:13:41Z",
+      "at": "2026-12-28T11:23:55Z",
       "chains": [
         {
           "calls": 3,
           "chain": "ethereum",
-          "cursor_from": "26713682",
-          "cursor_to": "26720980",
+          "cursor_from": "26720917",
+          "cursor_to": "26728483",
           "events_new": 0,
           "events_seen": 0,
           "notes": [],
-          "seconds": 0.9
+          "seconds": 1.0
         },
         {
-          "calls": 46,
+          "calls": 47,
           "chain": "base",
-          "cursor_from": "75442034",
-          "cursor_to": "75880064",
+          "cursor_from": "75880001",
+          "cursor_to": "76333179",
           "events_new": 0,
           "events_seen": 0,
           "notes": [],
-          "seconds": 11.4
+          "seconds": 11.7
         },
         {
           "calls": 3,
           "chain": "tron",
           "cursor_from": "1798145361000",
-          "cursor_to": "1798366401917",
+          "cursor_to": "1798457025282",
           "events_new": 0,
           "events_seen": 12,
           "notes": [
             "no TronGrid API key (FL_TRON_API_KEY); using the keyless rate limit"
           ],
-          "seconds": 18.6
+          "seconds": 9.9
         },
         {
           "calls": 3,
